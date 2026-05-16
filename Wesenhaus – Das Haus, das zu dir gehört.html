@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wesenhaus – Das Haus, das zu dir gehört.</title>
+<meta name="description" content="Wesenhaus – vorgefertigte Holzhäuser in 50–80 m², GEG-konform, nachhaltig, autark-fähig. Für Menschen, die bewusst leben wollen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #F5F0E8;
+    --sand-dark: #E8E0CE;
+    --holz: #8B6F47;
+    --holz-dark: #6B5234;
+    --forest: #3A4A35;
+    --forest-light: #4E6347;
+    --off-white: #FAF8F4;
+    --text: #2A2520;
+    --text-muted: #7A6E62;
+    --accent: #C4A46B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,248,244,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,111,71,0.1);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--forest);
+    text-decoration: none;
+  }
+  .logo span { color: var(--holz); font-style: italic; }
+
+  nav ul { display: flex; list-style: none; gap: 2.5rem; }
+  nav a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--forest); }
+
+  .nav-cta {
+    background: var(--forest) !important;
+    color: var(--sand) !important;
+    padding: 0.6rem 1.4rem;
+  }
+  .nav-cta:hover { background: var(--holz-dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-left {
+    background: var(--forest);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 9rem 5rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.12;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(196,164,107,0.3) 39px,
+      rgba(196,164,107,0.3) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(196,164,107,0.3) 39px,
+      rgba(196,164,107,0.3) 40px
+    );
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.75rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 4.5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--sand);
+    margin-bottom: 2.25rem;
+    position: relative;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.65);
+    max-width: 400px;
+    margin-bottom: 3rem;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--accent);
+    color: var(--forest);
+    padding: 1.1rem 2.25rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--sand); transform: translateX(5px); }
+  .hero-cta svg { transition: transform 0.3s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    background: var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-height: 100vh;
+  }
+
+  .hero-right svg { width: 100%; height: 100%; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--holz-dark);
+    padding: 2.25rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat {
+    text-align: center;
+    padding: 0.75rem 1rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* CONCEPT */
+  section.concept {
+    padding: 8rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7rem;
+    align-items: center;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--holz);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: var(--holz);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--forest);
+    margin-bottom: 2rem;
+  }
+  .section-title em { font-style: italic; color: var(--holz); }
+
+  .concept-text {
+    font-size: 1rem;
+    line-height: 1.95;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pillar {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: white;
+    border-left: 2px solid var(--accent);
+    transition: border-color 0.2s;
+  }
+  .pillar:hover { border-color: var(--forest); }
+
+  .pillar-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--sand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .pillar-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pillar-desc {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* MODELS */
+  section.models {
+    background: var(--forest);
+    padding: 8rem 5rem;
+  }
+
+  .models-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .models-header .section-label { justify-content: center; }
+  .models-header .section-label::before { display: none; }
+  .models-header .section-title { color: var(--sand); }
+
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .model-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,164,107,0.15);
+    padding: 2.5rem 2rem;
+    transition: all 0.35s ease;
+    position: relative;
+  }
+  .model-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(196,164,107,0.45);
+    transform: translateY(-6px);
+  }
+  .model-card.featured {
+    border-color: var(--accent);
+    background: rgba(196,164,107,0.06);
+  }
+
+  .model-badge {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--accent);
+    color: var(--forest);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.85rem;
+  }
+
+  .model-size {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .model-sqm {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.35);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .model-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sand);
+    margin-bottom: 0.75rem;
+  }
+  .model-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 1.75rem;
+  }
+
+  .model-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+  .model-features li {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.45);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .model-features li::before {
+    content: '';
+    width: 12px;
+    height: 1px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .model-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    border: 1px solid rgba(196,164,107,0.4);
+    color: var(--accent);
+    padding: 0.85rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+    width: 100%;
+    justify-content: center;
+  }
+  .model-cta:hover {
+    background: var(--accent);
+    color: var(--forest);
+  }
+
+  /* PROCESS */
+  section.process {
+    padding: 8rem 6rem;
+    background: var(--off-white);
+  }
+
+  .process-header { margin-bottom: 5rem; }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 1.75rem;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), var(--holz-dark));
+    z-index: 0;
+  }
+
+  .process-step {
+    text-align: center;
+    padding: 0 1.5rem;
+    position: relative;
+  }
+
+  .step-num {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--forest);
+    color: var(--accent);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--forest);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  section.contact {
+    background: var(--sand);
+    padding: 8rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 7rem;
+    align-items: start;
+  }
+
+  .contact-info { padding-top: 1rem; }
+  .contact-title { 
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--forest);
+    margin-bottom: 1.75rem;
+  }
+  .contact-title em { font-style: italic; color: var(--holz); }
+
+  .contact-text {
+    font-size: 0.95rem;
+    line-height: 1.95;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .contact-detail-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--holz);
+    min-width: 70px;
+    padding-top: 0.1rem;
+  }
+  .contact-detail-val {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: white;
+    padding: 2.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: var(--off-white);
+    border: 1px solid rgba(139,111,71,0.18);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    font-weight: 300;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    border-color: var(--holz);
+    background: white;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(122,110,98,0.5); }
+  .contact-form textarea { resize: vertical; min-height: 110px; }
+
+  .submit-btn {
+    background: var(--forest);
+    color: var(--sand);
+    border: none;
+    padding: 1.1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  .submit-btn:hover { background: var(--holz-dark); transform: translateX(4px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    padding: 2.75rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--sand);
+    letter-spacing: 0.08em;
+  }
+  .footer-logo span { color: var(--accent); font-style: italic; }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(245,240,232,0.3);
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 8rem 2rem 4rem; min-height: 85vh; }
+    .hero-right { min-height: 50vw; }
+
+    .stats-bar { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 1rem; }
+    .stat:nth-child(even) { border-right: none; }
+    .stat:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.08); }
+
+    section.concept { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    section.models { padding: 5rem 1.5rem; }
+    .model-grid { grid-template-columns: 1fr; max-width: 480px; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .process-steps::before { display: none; }
+    section.process { padding: 5rem 2rem; }
+    section.contact { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    .footer-tagline { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Wesen<span>haus</span></a>
+  <ul>
+    <li><a href="#konzept">Konzept</a></li>
+    <li><a href="#modelle">Modelle</a></li>
+    <li><a href="#prozess">Prozess</a></li>
+    <li><a href="#kontakt" class="nav-cta">Anfragen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Natürlich. Nachhaltig. Wirklich deins.</p>
+    <h1 class="hero-title">
+      Das Haus,<br>das zu dir
+      <em>gehört.</em>
+    </h1>
+    <p class="hero-sub">Weniger Nebenkosten. Weniger Verwaltung. Mehr Leben. Wesenhaus ist vorgefertigtes Holzständerwerk – ehrlich gebaut, nachhaltig gedacht, für Menschen die bewusst wohnen wollen.</p>
+    <a href="#kontakt" class="hero-cta">
+      Jetzt Kontakt aufnehmen
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="600" height="700" fill="#F0EBE0"/>
+      <!-- Sky -->
+      <rect x="0" y="0" width="600" height="420" fill="#E8E2D4"/>
+      <!-- Ground -->
+      <rect x="0" y="560" width="600" height="140" fill="#D4CDB8"/>
+      <!-- Meadow -->
+      <ellipse cx="300" cy="560" rx="350" ry="30" fill="#C8C0A8"/>
+      <!-- Sun glow -->
+      <circle cx="490" cy="100" r="70" fill="#F0E4C8" opacity="0.5"/>
+      <circle cx="490" cy="100" r="45" fill="#EDD9A8" opacity="0.5"/>
+      <!-- HOUSE BODY -->
+      <!-- Roof -->
+      <polygon points="90,320 510,320 510,210 300,105 90,210" fill="#3A4A35"/>
+      <polygon points="70,330 530,330 510,320 90,320" fill="#2A3826"/>
+      <!-- Ridge line shadow -->
+      <line x1="90" y1="320" x2="300" y2="105" stroke="#243020" stroke-width="2"/>
+      <line x1="510" y1="320" x2="300" y2="105" stroke="#243020" stroke-width="2"/>
+      <!-- Walls -->
+      <rect x="100" y="320" width="400" height="240" fill="#9E8060"/>
+      <!-- Wood texture lines vertical -->
+      <line x1="140" y1="320" x2="140" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <line x1="180" y1="320" x2="180" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <line x1="220" y1="320" x2="220" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <line x1="260" y1="320" x2="260" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <line x1="340" y1="320" x2="340" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <line x1="380" y1="320" x2="380" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <line x1="420" y1="320" x2="420" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <line x1="460" y1="320" x2="460" y2="560" stroke="#7A6040" stroke-width="0.8" opacity="0.4"/>
+      <!-- Window Left -->
+      <rect x="130" y="355" width="100" height="80" fill="#C8B89A" rx="1"/>
+      <rect x="130" y="355" width="100" height="80" fill="rgba(210,240,255,0.25)" rx="1"/>
+      <line x1="180" y1="355" x2="180" y2="435" stroke="#A09070" stroke-width="1.5"/>
+      <line x1="130" y1="395" x2="230" y2="395" stroke="#A09070" stroke-width="1.5"/>
+      <!-- Window Right -->
+      <rect x="370" y="355" width="100" height="80" fill="#C8B89A" rx="1"/>
+      <rect x="370" y="355" width="100" height="80" fill="rgba(210,240,255,0.25)" rx="1"/>
+      <line x1="420" y1="355" x2="420" y2="435" stroke="#A09070" stroke-width="1.5"/>
+      <line x1="370" y1="395" x2="470" y2="395" stroke="#A09070" stroke-width="1.5"/>
+      <!-- Door -->
+      <rect x="258" y="450" width="84" height="110" fill="#6B5234" rx="1"/>
+      <rect x="263" y="455" width="35" height="100" fill="#5A4428" rx="1"/>
+      <rect x="303" y="455" width="35" height="100" fill="#5A4428" rx="1"/>
+      <circle cx="296" cy="510" r="4" fill="#C4A46B"/>
+      <!-- Base line -->
+      <rect x="95" y="555" width="410" height="8" fill="#6B5234" opacity="0.4"/>
+      <!-- Trees Left -->
+      <rect x="45" y="460" width="8" height="100" fill="#5A4828"/>
+      <ellipse cx="49" cy="445" rx="30" ry="38" fill="#3A4A35"/>
+      <ellipse cx="49" cy="430" rx="22" ry="28" fill="#4E6347"/>
+      <!-- Trees Right -->
+      <rect x="548" y="470" width="8" height="90" fill="#5A4828"/>
+      <ellipse cx="552" cy="455" rx="28" ry="34" fill="#3A4A35"/>
+      <ellipse cx="552" cy="442" rx="20" ry="25" fill="#4E6347"/>
+      <!-- Small tree -->
+      <rect x="520" y="500" width="6" height="60" fill="#5A4828"/>
+      <ellipse cx="523" cy="488" rx="20" ry="25" fill="#4E6347" opacity="0.8"/>
+      <!-- Chimney -->
+      <rect x="390" y="140" width="24" height="60" fill="#2A3826"/>
+      <rect x="386" y="136" width="32" height="8" fill="#243020"/>
+      <!-- Accent line bottom of roof -->
+      <rect x="90" y="318" width="420" height="4" fill="#C4A46B" opacity="0.3"/>
+      <!-- Ground shadow -->
+      <ellipse cx="300" cy="563" rx="220" ry="12" fill="#BFB89E" opacity="0.6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">50–80</span>
+    <div class="stat-label">m² Wohnfläche</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">GEG</span>
+    <div class="stat-label">konform & bankfähig</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">100%</span>
+    <div class="stat-label">Holzständerwerk</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num">autark</span>
+    <div class="stat-label">Option verfügbar</div>
+  </div>
+</div>
+
+<!-- CONCEPT -->
+<section class="concept" id="konzept">
+  <div>
+    <p class="section-label">Warum Wesenhaus</p>
+    <h2 class="section-title">Nicht kleiner.<br><em>Freier.</em></h2>
+    <p class="concept-text">Ein Wesenhaus ist keine Kompromisslösung. Es ist eine klare, bewusste Entscheidung – für das, was wirklich zählt: Licht, Natur, Ruhe, niedrige Nebenkosten und echtes Eigentum.</p>
+    <p class="concept-text">Vorgefertigt im Werk, auf höchstem Qualitätsniveau, aus nachhaltigem Holz. In Deutschland aufgebaut – schnell, sauber, dauerhaft.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-icon">🌲</div>
+      <div>
+        <div class="pillar-name">Nachhaltiges Holzständerwerk</div>
+        <div class="pillar-desc">Natürlicher Baustoff, der atmet. Gesundes Raumklima, hervorragende Dämmwerte, lange Lebensdauer.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">📋</div>
+      <div>
+        <div class="pillar-name">GEG-konform & bankfähig</div>
+        <div class="pillar-desc">Alle Häuser erfüllen das Gebäudeenergiegesetz. Finanzierung über Hausbank oder KfW möglich.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">⚡</div>
+      <div>
+        <div class="pillar-name">Autark-Option</div>
+        <div class="pillar-desc">Solar, Regenwassernutzung, Erdwärme – wo baurechtlich möglich, bauen wir dein Haus unabhängig von Versorgern.</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🏭</div>
+      <div>
+        <div class="pillar-name">Vorgefertigt im Werk</div>
+        <div class="pillar-desc">Präzise Qualitätskontrolle, kurze Bauzeit vor Ort. Weniger Wetter, weniger Überraschungen, mehr Verlässlichkeit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section class="models" id="modelle">
+  <div class="models-header">
+    <p class="section-label">Unsere Modelle</p>
+    <h2 class="section-title">Dein Wesenhaus</h2>
+  </div>
+  <div class="model-grid">
+    <div class="model-card">
+      <div class="model-size">50</div>
+      <div class="model-sqm">Quadratmeter</div>
+      <div class="model-name">Kern</div>
+      <p class="model-desc">Das Wesentliche auf kompaktem Raum. Ideal für Einzelpersonen oder Paare, die nichts vermissen wollen – außer dem Überflüssigen.</p>
+      <ul class="model-features">
+        <li>Wohnbereich offen geplant</li>
+        <li>1 Schlafzimmer</li>
+        <li>Vollausgestattete Küche</li>
+        <li>GEG-Standard</li>
+      </ul>
+      <a href="#kontakt" class="model-cta">Anfragen →</a>
+    </div>
+    <div class="model-card featured">
+      <div class="model-badge">Beliebt</div>
+      <div class="model-size">65</div>
+      <div class="model-sqm">Quadratmeter</div>
+      <div class="model-name">Mitte</div>
+      <p class="model-desc">Raum für alles, was wirklich zählt. Zwei Zimmer, großzügige Wohnküche, Platz für Gäste. Das Herzstück unserer Linie.</p>
+      <ul class="model-features">
+        <li>Offene Wohnküche</li>
+        <li>2 Zimmer</li>
+        <li>Terrassen-Anschluss</li>
+        <li>GEG oder Autark</li>
+      </ul>
+      <a href="#kontakt" class="model-cta">Anfragen →</a>
+    </div>
+    <div class="model-card">
+      <div class="model-size">80</div>
+      <div class="model-sqm">Quadratmeter</div>
+      <div class="model-name">Weite</div>
+      <p class="model-desc">Großzügig denken, nachhaltig leben. Mit 80 m² entsteht echtes Familienleben – ohne die Lasten eines klassischen Eigenheims.</p>
+      <ul class="model-features">
+        <li>3 Zimmer</li>
+        <li>Separates Arbeitszimmer möglich</li>
+        <li>Große Verglasung Südseite</li>
+        <li>GEG oder Autark</li>
+      </ul>
+      <a href="#kontakt" class="model-cta">Anfragen →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="prozess">
+  <div class="process-header">
+    <p class="section-label">So funktioniert es</p>
+    <h2 class="section-title" style="font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,3.5vw,3.5rem); font-weight:300; color: var(--forest);">Von der Idee<br><em style="font-style:italic; color:var(--holz)">zum Zuhause.</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Erstgespräch</div>
+      <p class="step-desc">Wir hören zu. Was brauchst du wirklich? Grundstück vorhanden? Welches Modell passt? Kostenloses Beratungsgespräch.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Planung & Angebot</div>
+      <p class="step-desc">Individuelles Angebot, Grundrissplanung, Behördenabklärung. Transparente Kosten, keine versteckten Posten.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Fertigung</div>
+      <p class="step-desc">Dein Haus entsteht im Werk unter kontrollierten Bedingungen. Qualität, die man später nicht mehr sieht – aber spürt.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Aufbau & Übergabe</div>
+      <p class="step-desc">Schnelle Montage vor Ort. Einweisung, Übergabe, fertig. Dein Wesenhaus. Dein Leben.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="contact-info">
+    <p class="section-label">Kontakt</p>
+    <h2 class="contact-title">Bereit für dein<br><em>Wesenhaus?</em></h2>
+    <p class="contact-text">Schreib uns. Wir melden uns innerhalb von 48 Stunden persönlich – ohne Callcenter, ohne Formular-Frust. Einfach ein ehrliches Gespräch.</p>
+    <div class="contact-detail">
+      <span class="contact-detail-label">Showroom</span>
+      <span class="contact-detail-val">Hof Mechow, Mecklenburg-Vorpommern<br><small style="color:var(--text-muted); font-size:0.82rem;">Besichtigung nach Vereinbarung</small></span>
+    </div>
+    <div class="contact-detail">
+      <span class="contact-detail-label">Web</span>
+      <span class="contact-detail-val">wesenhaus.de</span>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Vorname</label>
+        <input type="text" placeholder="Max">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nachname</label>
+        <input type="text" placeholder="Mustermann">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-Mail</label>
+      <input type="email" placeholder="du@beispiel.de">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ich interessiere mich für</label>
+      <select>
+        <option value="">Bitte wählen …</option>
+        <option>Kern (50 m²)</option>
+        <option>Mitte (65 m²)</option>
+        <option>Weite (80 m²)</option>
+        <option>Noch unsicher – Beratung erwünscht</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nachricht</label>
+      <textarea placeholder="Grundstück vorhanden? Zeitvorstellung? Besondere Wünsche? Einfach erzählen."></textarea>
+    </div>
+    <button class="submit-btn">
+      Anfrage senden
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Wesen<span>haus</span></div>
+  <div class="footer-tagline">Das Haus, das zu dir gehört.</div>
+  <div class="footer-copy">© 2025 Wesenhaus · wesenhaus.de</div>
+</footer>
+
+</body>
+</html>
